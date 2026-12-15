@@ -1,6 +1,6 @@
 # Deal Screener Agent
 
-Merry Shipmas 2026 entry. Main challenge: Fetch.ai / ASI:One. Power-up: Nebius.
+Merry Shipmas 2026 entry. Main challenge: Fetch.ai / ASI:One. Power-up: Luxor Agent Cloud.
 
 Solo builders drown in "free credits" posts; most are unclaimable for them
 (region locks, student-only, card required, in-person check-in, expired).
