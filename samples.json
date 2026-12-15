@@ -1,0 +1,23 @@
+{
+  "profile": {"region": "CN", "student": true, "student_region": "ES",
+              "willing_card": true, "in_person_cities": []},
+  "deals": [
+    {"name": "Luxor $250 credits (Merry Shipmas)", "value": "$250", "requires_card": true,
+     "notes": "注册$150+绑卡$100"},
+    {"name": "OpenAI $100 API credits (Merry Shipmas)", "value": "$100",
+     "in_person_city": "San Francisco"},
+    {"name": "SmartHost Ryzen VPS $15.95/yr", "value": "$15.95/yr",
+     "deadline": "2026-12-16", "requires_card": true},
+    {"name": "Servitro VPS $12/yr", "value": "$12/yr", "requires_card": true},
+    {"name": "AgentRouter daily check-in $25", "value": "$25/day"},
+    {"name": "Enzonic free Node.js hosting", "value": "free"},
+    {"name": "Vultr Free Tier instance", "value": "free", "requires_card": true,
+     "notes": "限量随机准入"},
+    {"name": "ChatGPT Plus student free", "value": "free",
+     "requires_student": true, "student_regions": ["US"], "deadline": "2026-10-31"},
+    {"name": "Google AI Pro student price", "value": "$8.99/mo",
+     "requires_student": true, "requires_card": true},
+    {"name": "UpCloud €500 trial", "value": "€500", "requires_card": true,
+     "notes": "30天试用"}
+  ]
+}

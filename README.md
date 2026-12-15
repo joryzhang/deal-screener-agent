@@ -1,0 +1,33 @@
+# Deal Screener Agent
+
+Merry Shipmas 2026 entry. Main challenge: Fetch.ai / ASI:One. Power-up: Nebius.
+
+Solo builders drown in "free credits" posts; most are unclaimable for them
+(region locks, student-only, card required, in-person check-in, expired).
+Deal Screener takes deal posts + your real constraints and returns
+claimable / verify / blocked verdicts with one-line reasons and next steps,
+sorted by deadline. It never auto-registers, binds cards, or bypasses checks.
+
+## Run the demo (no dependencies)
+
+    python3 screener.py samples.json   # CLI screening on 10 real deals
+    python3 app.py                     # web UI at http://127.0.0.1:8765
+    python3 -m pytest tests/ -q        # rule-engine tests
+
+## Architecture
+
+- `screener.py` — deterministic rule engine + optional Nebius Token Factory
+  extraction (OpenAI-compatible, set `NEBIUS_API_KEY`) that turns raw post
+  text into structured deals.
+- `agentverse_agent.py` — Fetch.ai uAgents wrapper exposing the screener
+  to ASI:One chat (`pip install uagents`).
+- `app.py` — stdlib single-page demo UI.
+- `samples.json` — 10 real deals from Dec 2026 with a real builder profile.
+
+## Status
+
+Skeleton: rule engine, samples, UI, tests done. Nebius Token Factory
+account registered 2026-12-15, API key `deal-screener` created; balance
+$0.00 / Billing Suspended (no starter credits — free credits come via
+promo code, e.g. Builder Program $25). Pending: key handoff + credits,
+live extraction test, Agentverse deployment, demo video.
