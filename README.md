@@ -26,14 +26,15 @@ sorted by deadline. It never auto-registers, binds cards, or bypasses checks.
 
 ## Status
 
-Skeleton: rule engine, samples, UI, tests done. Nebius Token Factory
-account registered 2026-12-15, API key `deal-screener` created; balance
-$0.00 / Billing Suspended (no starter credits — free credits come via
-promo code, e.g. Builder Program $25). Pending: key handoff + credits,
-live extraction test, Agentverse deployment, demo video.
+Working: deterministic rule engine, 10 real samples, web UI, 5 rule tests,
+public GitHub repo, and a live Hosted Agent on Agentverse (ASI:One link
+below, Active). Inference is intentionally local/rules-based — no paid
+model calls. Pending: Luxor sandbox demo link, demo video, final
+submission (deadline 2026-12-19 23:59 PT).
 
 ## Live agent
 
+- Demo (Luxor sandbox): https://deal-screener--j8ax5h.us.sb.luxor.sh
 - ASI:One: https://asi1.ai/ai/agent1qv0g7ja7es78t6kj6dmctwjn3kg942ths4ctzu3jd94klqmc3myzjmxv2t9
 - Agentverse: https://agentverse.ai/agents/details/agent1qv0g7ja7es78t6kj6dmctwjn3kg942ths4ctzu3jd94klqmc3myzjmxv2t9/profile
 - Agent address: `agent1qv0g7ja7es78t6kj6dmctwjn3kg942ths4ctzu3jd94klqmc3myzjmxv2t9`
