@@ -8,11 +8,11 @@ TODAY = date(2026, 12, 14)
 
 def test_in_person_blocked():
     v = screen(Deal("OpenAI $100", in_person_city="San Francisco"), P, TODAY)
-    assert v.status == "blocked" and "现场签到" in v.reason
+    assert v.status == "blocked" and "in-person" in v.reason
 
 def test_expired_blocked():
     v = screen(Deal("Old deal", deadline="2026-10-31"), P, TODAY)
-    assert v.status == "blocked" and "过期" in v.reason
+    assert v.status == "blocked" and "expired" in v.reason
 
 def test_student_region_blocked():
     v = screen(Deal("US student", requires_student=True, student_regions=["US"]), P, TODAY)
@@ -28,3 +28,13 @@ def test_claimable_and_sorting():
              Deal("X", in_person_city="London")]
     vs = screen_all(deals, P, TODAY)
     assert [v.deal for v in vs] == ["A", "B", "X"]
+
+
+def test_maybe_and_region_data():
+    p = Profile(region="CN", student=True, willing_card=True)
+    v = screen(Deal(name="x", regions=["CN"], uncertain=True), p)
+    assert v.status == "maybe"
+    v = screen(Deal(name="y"), p)  # no region data
+    assert v.status == "maybe"
+    v = screen(Deal(name="z", regions=["US"]), p)
+    assert v.status == "blocked"

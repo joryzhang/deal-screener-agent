@@ -6,10 +6,10 @@ from screener import Deal, Profile, screen_all, verdicts_to_markdown
 PAGE = """<!doctype html><meta charset=utf-8><title>Deal Screener</title>
 <body style="font-family:system-ui;max-width:720px;margin:40px auto;padding:0 16px">
 <h1>Deal Screener Agent</h1>
-<p>粘贴 deals JSON（或点按钮载入样本），按你的条件筛出真能领的。</p>
+<p>Paste deals JSON (or load the samples) and screen them against your real constraints: region, student status, card, deadlines.</p>
 <textarea id=in rows=14 style="width:100%"></textarea><br>
-<button onclick="load()">载入样本</button>
-<button onclick="run()">筛选</button>
+<button onclick="load()">Load samples</button>
+<button onclick="run()">Screen deals</button>
 <pre id=out style="white-space:pre-wrap"></pre>
 <script>
 async function load(){document.getElementById('in').value=

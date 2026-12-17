@@ -38,6 +38,9 @@ class Deal:
     requires_card: bool = False
     in_person_city: str | None = None  # must physically check in here
     notes: str = ""
+    source_url: str = ""          # verify-this link (review feedback)
+    last_checked: str | None = None  # ISO date the rule was last verified
+    uncertain: bool = False       # limited/random entry -> "maybe" verdict
 
 
 @dataclass
@@ -47,6 +50,8 @@ class Verdict:
     reason: str
     next_step: str
     deadline: str | None = None
+    source_url: str = ""
+    last_checked: str | None = None
 
 
 def screen(deal: Deal, profile: Profile, today: date | None = None) -> Verdict:
@@ -56,56 +61,68 @@ def screen(deal: Deal, profile: Profile, today: date | None = None) -> Verdict:
         try:
             if date.fromisoformat(deal.deadline) < today:
                 return Verdict(deal.name, "blocked",
-                               f"已过期（截止 {deal.deadline}）",
-                               "跳过，别浪费时间", deal.deadline)
+                               f"expired (deadline {deal.deadline})",
+                               "skip it", deal.deadline, deal.source_url, deal.last_checked)
         except ValueError:
             return Verdict(deal.name, "verify",
-                           f"截止日写法无法解析：{deal.deadline}",
-                           "去原帖确认截止时间", deal.deadline)
+                           f"unparseable deadline: {deal.deadline}",
+                           "check the source post", deal.deadline, deal.source_url, deal.last_checked)
 
     if deal.in_person_city and deal.in_person_city not in profile.in_person_cities:
         return Verdict(deal.name, "blocked",
-                       f"仅限 {deal.in_person_city} 现场签到，线上领不了",
-                       "跳过；除非能到现场", deal.deadline)
+                       f"in-person check-in only ({deal.in_person_city}); not claimable online",
+                       "skip unless you can be there", deal.deadline, deal.source_url, deal.last_checked)
 
     if deal.regions and profile.region not in deal.regions:
         return Verdict(deal.name, "blocked",
-                       f"地区限制 {deal.regions}，你不在范围内",
-                       "跳过，或确认是否有合规的地区版本", deal.deadline)
+                       f"region-locked to {deal.regions}; you are in {profile.region}",
+                       "skip, or check for a compliant regional version", deal.deadline, deal.source_url, deal.last_checked)
 
     if deal.requires_student:
         if not profile.student:
             return Verdict(deal.name, "blocked",
-                           "需要学生身份验证，你没有学生邮箱",
-                           "跳过", deal.deadline)
+                           "requires student verification; no student email on profile",
+                           "skip it", deal.deadline, deal.source_url, deal.last_checked)
         if deal.student_regions:
             school = profile.student_region or profile.region
             if school not in deal.student_regions:
                 return Verdict(deal.name, "blocked",
-                               f"学生优惠只认 {deal.student_regions} 学校，你的是 {school}",
-                               "跳过", deal.deadline)
+                               f"student offer only for {deal.student_regions} schools; yours is {school}",
+                               "skip it", deal.deadline, deal.source_url, deal.last_checked)
 
     if deal.requires_card and not profile.willing_card:
         return Verdict(deal.name, "verify",
-                       "要绑卡才能领，你设了不绑卡",
-                       "确认绑卡是否有预授权/自动续费，再决定", deal.deadline)
+                       "card required, but profile says no card binding",
+                       "check for holds/auto-renew before binding", deal.deadline, deal.source_url, deal.last_checked)
 
+    if deal.uncertain:
+        return Verdict(deal.name, "maybe",
+                       "limited/random entry; approval is not guaranteed"
+                       + (f" ({deal.notes})" if deal.notes else ""),
+                       "apply if cheap to try; do not count on it",
+                       deal.deadline, deal.source_url, deal.last_checked)
+    if deal.regions is None:
+        return Verdict(deal.name, "maybe",
+                       "no region data stated; availability in "
+                       f"{profile.region} is unverified",
+                       "verify region availability at the source link first",
+                       deal.deadline, deal.source_url, deal.last_checked)
     bits = []
     if deal.requires_card:
-        bits.append("需绑卡（留意自动续费开关）")
+        bits.append("card required (watch auto-renew)")
     if deal.requires_student:
-        bits.append("用学生邮箱验证")
+        bits.append("verify with student email")
     if deal.deadline:
-        bits.append(f"截止 {deal.deadline}")
+        bits.append(f"deadline {deal.deadline}")
     return Verdict(deal.name, "claimable",
-                   "条件都对得上" + ("；" + "，".join(bits) if bits else ""),
-                   "按原帖步骤领取，领完截图留证", deal.deadline)
+                   "matches your constraints" + ("; " + "，".join(bits) if bits else ""),
+                   "claim via the source post; screenshot proof", deal.deadline, deal.source_url, deal.last_checked)
 
 
 def screen_all(deals: list[Deal], profile: Profile,
                today: date | None = None) -> list[Verdict]:
     verdicts = [screen(d, profile, today) for d in deals]
-    order = {"claimable": 0, "verify": 1, "blocked": 2}
+    order = {"claimable": 0, "maybe": 1, "verify": 2, "blocked": 3}
     return sorted(verdicts,
                   key=lambda v: (order[v.status], v.deadline or "9999-12-31"))
 
@@ -147,10 +164,16 @@ def extract_deals_llm(posts_text: str) -> list[Deal]:
 
 
 def verdicts_to_markdown(verdicts: list[Verdict]) -> str:
-    icon = {"claimable": "✅ 能领", "verify": "⚠️ 待核实", "blocked": "⛔ 不能领"}
+    icon = {"claimable": "CLAIMABLE", "maybe": "MAYBE",
+            "verify": "VERIFY", "blocked": "BLOCKED"}
     lines = []
     for v in verdicts:
-        lines.append(f"- {icon[v.status]} **{v.deal}** — {v.reason}。下一步：{v.next_step}")
+        line = f"- [{icon[v.status]}] {v.deal} - {v.reason}. Next: {v.next_step}"
+        if v.source_url:
+            line += f" Verify: {v.source_url}"
+        if v.last_checked:
+            line += f" (last checked {v.last_checked})"
+        lines.append(line)
     return "\n".join(lines)
 
 

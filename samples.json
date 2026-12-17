@@ -1,23 +1,140 @@
 {
-  "profile": {"region": "CN", "student": true, "student_region": "ES",
-              "willing_card": true, "in_person_cities": []},
+  "profile": {
+    "region": "CN",
+    "student": true,
+    "student_region": "ES",
+    "willing_card": true,
+    "in_person_cities": []
+  },
   "deals": [
-    {"name": "Luxor $250 credits (Merry Shipmas)", "value": "$250", "requires_card": true,
-     "notes": "注册$150+绑卡$100"},
-    {"name": "OpenAI $100 API credits (Merry Shipmas)", "value": "$100",
-     "in_person_city": "San Francisco"},
-    {"name": "SmartHost Ryzen VPS $15.95/yr", "value": "$15.95/yr",
-     "deadline": "2026-12-16", "requires_card": true},
-    {"name": "Servitro VPS $12/yr", "value": "$12/yr", "requires_card": true},
-    {"name": "AgentRouter daily check-in $25", "value": "$25/day"},
-    {"name": "Enzonic free Node.js hosting", "value": "free"},
-    {"name": "Vultr Free Tier instance", "value": "free", "requires_card": true,
-     "notes": "限量随机准入"},
-    {"name": "ChatGPT Plus student free", "value": "free",
-     "requires_student": true, "student_regions": ["US"], "deadline": "2026-10-31"},
-    {"name": "Google AI Pro student price", "value": "$8.99/mo",
-     "requires_student": true, "requires_card": true},
-    {"name": "UpCloud €500 trial", "value": "€500", "requires_card": true,
-     "notes": "30天试用"}
+    {
+      "name": "Luxor $250 credits (Merry Shipmas)",
+      "value": "$250",
+      "requires_card": true,
+      "notes": "注册$150+绑卡$100",
+      "regions": [
+        "US",
+        "CN",
+        "ES",
+        "JP"
+      ],
+      "source_url": "https://luxor.ai/events/merry-shipmas",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "name": "OpenAI $100 API credits (Merry Shipmas)",
+      "value": "$100",
+      "in_person_city": "San Francisco",
+      "regions": [
+        "US"
+      ],
+      "source_url": "https://app.merryshipmas.com",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "name": "SmartHost Ryzen VPS $15.95/yr",
+      "value": "$15.95/yr",
+      "deadline": "2026-12-16",
+      "requires_card": true,
+      "regions": [
+        "US",
+        "CN",
+        "DE",
+        "JP",
+        "SG"
+      ],
+      "source_url": "https://smarthost.net",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "name": "Servitro VPS $12/yr",
+      "value": "$12/yr",
+      "requires_card": true,
+      "regions": [
+        "US",
+        "CN",
+        "DE"
+      ],
+      "source_url": "https://servitro.com",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "name": "AgentRouter daily check-in $25",
+      "value": "$25/day",
+      "regions": [
+        "CN",
+        "US"
+      ],
+      "source_url": "https://agentrouter.org",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "name": "Enzonic free Node.js hosting",
+      "value": "free",
+      "regions": [
+        "FR",
+        "DE",
+        "US",
+        "CN"
+      ],
+      "source_url": "https://enzonic.com",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "name": "Vultr Free Tier instance",
+      "value": "free",
+      "requires_card": true,
+      "notes": "limited weighted-random entry",
+      "regions": [
+        "US",
+        "DE",
+        "CN"
+      ],
+      "source_url": "https://www.vultr.com",
+      "last_checked": "2026-12-15",
+      "uncertain": true
+    },
+    {
+      "name": "ChatGPT Plus student free",
+      "value": "free",
+      "requires_student": true,
+      "student_regions": [
+        "US"
+      ],
+      "deadline": "2026-10-31",
+      "regions": [
+        "US"
+      ],
+      "source_url": "https://chatgpt.com",
+      "last_checked": "2026-12-15"
+    },
+    {
+      "name": "Google AI Pro student price",
+      "value": "$8.99/mo",
+      "requires_student": true,
+      "requires_card": true,
+      "regions": [
+        "US",
+        "ES",
+        "JP"
+      ],
+      "source_url": "https://one.google.com",
+      "last_checked": "2026-12-15",
+      "notes": "not sold in mainland China"
+    },
+    {
+      "name": "UpCloud €500 trial",
+      "value": "€500",
+      "requires_card": true,
+      "notes": "30天试用",
+      "regions": [
+        "FI",
+        "DE",
+        "US",
+        "CN"
+      ],
+      "source_url": "https://upcloud.com",
+      "last_checked": "2026-12-15"
+    }
   ]
 }
